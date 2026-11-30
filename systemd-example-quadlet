@@ -1,0 +1,17 @@
+[Unit]
+Description=Mirror GUI Container
+After=network-online.target
+
+[Container]
+ContainerName=mirror-gui
+#Image=registry.ci.openshift.org/ocp/5.0:mirror-gui
+Image=quay.io/newgoliath/mirror-gui:wip
+Volume=%h/os2/pull-secret.json:/run/secrets/pull-secret.json:ro,z
+Volume=%h/.local/share/mirror-gui/data:/app/data:z
+PublishPort=3000:3001
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
